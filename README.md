@@ -4,11 +4,13 @@ Thiết kế: [design.md](docs/architecture/design.md). Hướng dẫn kiểm tr
 
 ## Trạng thái hiện tại
 
-Đây là cấu hình **bring-up** cho `raspberrypi0-2w-64`, distro `box1`. Layer có [12 service C++17 và thư viện libbox1](docs/architecture/services.md), cấu hình GPIO, USB CDC, hai bus SPI, I²C, UART và các tùy chọn RTC, SD ngoài. Packagegroup có công cụ MQTT client hỗ trợ TLS, SQLite và tiện ích kiểm tra đĩa.
+Mặc định dùng cấu hình **bring-up** cho `raspberrypi0-2w-64`, distro `box1`. Layer có [12 service C++17 và thư viện libbox1](docs/architecture/services.md), cấu hình GPIO, USB CDC, hai bus SPI, I²C, UART và các tùy chọn RTC, SD ngoài. Packagegroup có công cụ MQTT client hỗ trợ TLS, SQLite và tiện ích kiểm tra đĩa.
 
 Luồng dữ liệu đã triển khai gồm bốn STM32 USB OTG Device qua [CDC ACM](docs/protocols/usb-cdc.md), hàng đợi SQLite trên SD ngoài và MQTT TLS QoS 1 qua Wi-Fi hoặc 4G. Các service khác xử lý modem, QR, RFID, nút nhấn, OLED và quyền xem trạng thái. Mặc định chỉ có `box1-status` tự khởi động. Xem [cấu hình và điều kiện bật từng service](docs/architecture/services.md).
 
 Đã kiểm tra metadata bằng BitBake trực tiếp và chạy các bài kiểm thử mô phỏng trên host. Chưa build image/SDK hoặc boot Pi. Chỉ build image hoặc SDK khi chủ dự án cho phép.
+
+Xem [kiến trúc libbox1](meta-box1/recipes-libs/libbox1/README.md) và [ba giai đoạn Yocto](docs/deployment/yocto.md) để chọn bring-up, development hoặc production. Profile production là cấu hình cơ sở chờ kiểm tra trên thiết bị.
 
 ## Kiểm tra trên host
 
@@ -20,7 +22,7 @@ make test
 make check
 ```
 
-`make test` build Debug và chạy 7 nhóm CTest. `make check` bổ sung clang-format và clang-tidy, đồng thời chạy lại kiểm thử. Bản debug cho phép mô phỏng thiết bị và tài khoản trong thư mục tạm. Không triển khai các bản host lên Pi.
+`make test` build Debug và chạy 8 nhóm CTest. `make check` bổ sung clang-format và clang-tidy, đồng thời chạy lại kiểm thử. Bản debug cho phép mô phỏng thiết bị và tài khoản trong thư mục tạm. Không triển khai các bản host lên Pi.
 
 Môi trường BitBake riêng dùng chung cache với các máy khác và liên kết trực tiếp đến `meta-box1`. Trong Bash, kiểm tra metadata bằng các lệnh sau.
 
@@ -109,7 +111,7 @@ Giữ GPIO16/17 dự phòng flow control modem. Sơ đồ PWRKEY, reset RFID, đ
 
 ## Giới hạn của mốc này
 
-- Rootfs còn ghi được để bring-up; chưa có bố trí trạng thái bền cho rootfs chỉ đọc.
+- Rootfs bring-up và dev còn ghi được. Production bật rootfs chỉ đọc và cần hoàn thiện cơ chế cấp cấu hình bền vững.
 - Đã cấu hình watchdog systemd cho các service. Chưa bật chính sách reset bằng watchdog phần cứng.
 - DS3231 mặc định tắt. Sau khi xác nhận module, có thể chọn `kas/rtc.yml` hoặc đặt `BOX1_ENABLE_DS3231 = "1"` trong local.conf khi dùng BitBake trực tiếp.
 - Cần cấu hình Wi-Fi, DHCP và định tuyến riêng. `box1-network` chọn IP nguồn cho MQTT. `box1-modem` chỉ bàn giao UART cho pppd sau khi xác nhận phần cứng và cài cấu hình PPP. GPIO PWRKEY vẫn chưa được điều khiển.

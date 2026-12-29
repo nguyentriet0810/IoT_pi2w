@@ -1,4 +1,8 @@
-# box1-bringup-image
+# Image Box 1
+
+[Bring-up](box1-bringup-image.bb), [dev](box1-dev-image.bb) và [production](box1-production-image.bb) dùng [cấu hình chung](box1-image.inc). Xem [vòng đời image và kiểm tra profile](../../../docs/deployment/yocto.md).
+
+## Bring-up mặc định
 
 [Recipe image](box1-bringup-image.bb) kế thừa `core-image` và chỉ khớp `raspberrypi0-2w-64`. Đây là image dùng thử phần cứng. Distro và tính năng bo mạch nằm trong [box1.conf](../../conf/distro/box1.conf) và [box1-hardware.inc](../../conf/machine/include/box1-hardware.inc).
 
