@@ -1,0 +1,7 @@
+header:
+  version: 14
+
+# Only when the DS3231 is fitted and the I2C wiring is verified.
+local_conf_header:
+  box1-rtc: |
+    BOX1_ENABLE_DS3231 = "1"

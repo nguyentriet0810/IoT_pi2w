@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MIT
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&gpio>;
+        __overlay__ {
+            box1_sd_data_pins: box1-sd-data-pins {
+                brcm,pins = <19 20 21>;
+                brcm,function = <3>; /* ALT4: MISO, MOSI, SCLK */
+            };
+            box1_sd_cs_pin: box1-sd-cs-pin {
+                brcm,pins = <18>;
+                brcm,function = <1>; /* GPIO output, managed by SPI core */
+            };
+        };
+    };
+
+    fragment@1 {
+        target = <&aux>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    fragment@2 {
+        target = <&spi1>;
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&box1_sd_data_pins &box1_sd_cs_pin>;
+            cs-gpios = <&gpio 18 1>; /* GPIO_ACTIVE_LOW */
+            status = "okay";
+
+            mmc@0 {
+                compatible = "mmc-spi-slot";
+                reg = <0>;
+                voltage-ranges = <3300 3300>;
+                spi-max-frequency = <4000000>; /* conservative initial ceiling */
+                /* No card-detect GPIO until the socket wiring is confirmed. */
+            };
+        };
+    };
+};

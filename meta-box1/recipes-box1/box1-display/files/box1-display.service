@@ -1,0 +1,27 @@
+[Unit]
+Description=Box 1 SH1106 status display
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-display --serve
+Restart=on-failure
+RestartSec=5
+User=box1-display
+Group=box1
+RuntimeDirectory=box1-display
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=/dev/i2c-1 rw
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+{
+  "mode": "observe",
+  "interval_ms": 50,
+  "device": "",
+  "max_length": 128
+}

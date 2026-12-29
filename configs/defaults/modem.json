@@ -1,0 +1,7 @@
+{
+  "mode": "observe",
+  "interval_ms": 100,
+  "baudrate": 0,
+  "check_ms": 10000,
+  "ppp_peer": ""
+}

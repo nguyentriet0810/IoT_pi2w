@@ -1,0 +1,28 @@
+[Unit]
+Description=Box 1 USB CDC sample collector and command transport
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-collector --serve
+Restart=on-failure
+RestartSec=5
+User=box1-collector
+Group=box1
+SupplementaryGroups=dialout
+RuntimeDirectory=box1-collector
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=char-ttyACM rw
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

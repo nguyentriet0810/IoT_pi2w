@@ -1,0 +1,11 @@
+{
+  "mode": "observe",
+  "interval_ms": 50,
+  "host": "",
+  "port": 8883,
+  "client_id": "",
+  "topic": "",
+  "ca": "/etc/ssl/certs/ca-certificates.crt",
+  "certificate": "",
+  "key": ""
+}

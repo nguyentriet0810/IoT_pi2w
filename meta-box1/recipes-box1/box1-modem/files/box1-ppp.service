@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the provisioned Box 1 PPP peer on PL011
+BindsTo=box1-modem.service
+After=box1-modem.service
+ConditionPathExists=/run/box1-modem/ppp.request
+
+[Service]
+Type=exec
+ExecStart=/usr/sbin/pppd call box1 /dev/ttyAMA0 nodetach lock
+ExecStopPost=/bin/rm -f /run/box1-modem/ppp.request
+Restart=no
+TimeoutStopSec=15

@@ -1,0 +1,8 @@
+header:
+  version: 14
+
+# Enable only after the external socket/3.3 V wiring has been checked.
+# Enumerates a card; does not format it or install any automount rule.
+local_conf_header:
+  box1-sd-spi: |
+    BOX1_ENABLE_SD_SPI = "1"

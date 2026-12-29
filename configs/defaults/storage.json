@@ -1,0 +1,7 @@
+{
+  "mode": "observe",
+  "interval_ms": 1000,
+  "uuid": "",
+  "max_events": 100000,
+  "max_mib": 512
+}

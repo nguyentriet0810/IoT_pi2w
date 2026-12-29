@@ -1,0 +1,27 @@
+[Unit]
+Description=Box 1 Wi-Fi and cellular path selection
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-network --serve
+Restart=on-failure
+RestartSec=5
+User=box1-network
+Group=box1
+RuntimeDirectory=box1-network
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=/dev/gpiochip0 r
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

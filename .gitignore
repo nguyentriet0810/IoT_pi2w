@@ -1,0 +1,16 @@
+/build/
+/sources/
+/downloads/
+/sstate-cache/
+/.venv/
+__pycache__/
+*.pyc
+
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/configs/local/
+/CMakeUserPresets.json

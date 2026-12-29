@@ -1,0 +1,5 @@
+{
+  "mode": "observe",
+  "interval_ms": 500,
+  "message_ms": 3000
+}

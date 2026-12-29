@@ -1,0 +1,10 @@
+# Keep existing serial device permissions. Applications must still validate the
+# expected 24-hex UID and protocol; USB serial strings are not authentication.
+# ID_SERIAL_SHORT is populated by the systemd/udev USB identification rules.
+SUBSYSTEM=="tty", KERNEL=="ttyACM[0-9]*", ENV{ID_SERIAL_SHORT}=="????????????????????????", ENV{ID_SERIAL_SHORT}!="*[!0-9A-Fa-f]*", SYMLINK+="box1/by-serial/%E{ID_SERIAL_SHORT}"
+
+
+# The corresponding systemd units also restrict access by device.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-1", GROUP="box1", MODE="0660"
+SUBSYSTEM=="spidev", KERNEL=="spidev0.0", GROUP="box1", MODE="0660"
+SUBSYSTEM=="gpio", KERNEL=="gpiochip0", GROUP="box1", MODE="0640"

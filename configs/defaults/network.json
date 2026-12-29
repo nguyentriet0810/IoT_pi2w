@@ -1,0 +1,11 @@
+{
+  "mode": "observe",
+  "interval_ms": 2000,
+  "selector": "gpio",
+  "gpiochip": "/dev/gpiochip0",
+  "wifi": "wlan0",
+  "cellular": "ppp0",
+  "probe_ipv4": "",
+  "probe_port": 8883,
+  "wifi_return_ms": 15000
+}

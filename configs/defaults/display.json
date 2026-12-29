@@ -1,0 +1,5 @@
+{
+  "mode": "observe",
+  "interval_ms": 1000,
+  "column_offset": 2
+}

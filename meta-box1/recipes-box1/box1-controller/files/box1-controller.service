@@ -1,0 +1,26 @@
+[Unit]
+Description=Box 1 Status and operator interface controller
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-controller --serve
+Restart=on-failure
+RestartSec=5
+User=box1-controller
+Group=box1
+RuntimeDirectory=box1-controller
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

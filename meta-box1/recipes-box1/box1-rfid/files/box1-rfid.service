@@ -1,0 +1,27 @@
+[Unit]
+Description=Box 1 SPI0 RFID reader
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-rfid --serve
+Restart=on-failure
+RestartSec=5
+User=box1-rfid
+Group=box1
+RuntimeDirectory=box1-rfid
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=/dev/spidev0.0 rw
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

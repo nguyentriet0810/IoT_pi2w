@@ -1,0 +1,62 @@
+header:
+  version: 14
+
+build_system: oe
+machine: raspberrypi0-2w-64
+distro: box1
+target: box1-bringup-image
+
+# Match the Wrynose checkouts in bitbake-builds/wrynose-raspberrypi0-2w-64.
+repos:
+  box1:
+    path: .
+    layers:
+      meta-box1:
+  oe-core:
+    url: https://git.openembedded.org/openembedded-core
+    branch: wrynose
+    commit: 1dc4b90903b014a610c753ce0cc65b343a17796b
+    path: sources/openembedded-core
+    layers:
+      meta:
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.18"
+    commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
+    path: sources/openembedded-core/bitbake
+    layers:
+      .: disabled
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    commit: e941c69844c28fc40c4f149251f7281207525abe
+    path: sources/meta-yocto
+    layers:
+      meta-poky:
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: wrynose
+    commit: 39feb5cd54a513e7864fe4e096bbdb4073e78b05
+    path: sources/meta-raspberrypi
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
+    path: sources/meta-openembedded
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+
+bblayers_conf_header:
+  box1: |
+    LCONF_VERSION = "7"
+    POKY_BBLAYERS_CONF_VERSION = "2"
+    BBPATH = "${TOPDIR}"
+    BBFILES ?= ""
+
+local_conf_header:
+  box1: |
+    CONF_VERSION = "2"
+    PACKAGE_CLASSES = "package_ipk"
+    IMAGE_FSTYPES = "wic.bz2 wic.bmap"

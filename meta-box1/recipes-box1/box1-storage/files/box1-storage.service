@@ -1,0 +1,27 @@
+[Unit]
+Description=Box 1 SPI SD durable SQLite queue
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-storage --serve
+Restart=on-failure
+RestartSec=5
+User=box1-storage
+Group=box1
+RuntimeDirectory=box1-storage
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=-/mnt/box1-data
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

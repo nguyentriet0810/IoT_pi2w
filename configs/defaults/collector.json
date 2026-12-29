@@ -1,0 +1,10 @@
+{
+  "mode": "observe",
+  "interval_ms": 50,
+  "protocol": "ndjson-v1",
+  "timeout_ms": 3000,
+  "commands_enabled": false,
+  "command_allowlist": ["ping", "get_status"],
+  "ack_timeout_ms": 750,
+  "max_retries": 2
+}

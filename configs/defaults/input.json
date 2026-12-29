@@ -1,0 +1,6 @@
+{
+  "mode": "observe",
+  "interval_ms": 50,
+  "mask": 0,
+  "stable_samples": 3
+}

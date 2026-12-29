@@ -1,0 +1,6 @@
+{
+  "mode": "observe",
+  "interval_ms": 200,
+  "driver": "",
+  "speed_hz": 1000000
+}

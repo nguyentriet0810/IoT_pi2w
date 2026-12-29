@@ -1,0 +1,29 @@
+[Unit]
+Description=Box 1 USB serial QR receiver
+PartOf=box1.target
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-qr --serve
+Restart=on-failure
+RestartSec=5
+User=box1-qr
+Group=box1
+SupplementaryGroups=dialout
+RuntimeDirectory=box1-qr
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=char-ttyACM r
+DeviceAllow=char-ttyUSB r
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target

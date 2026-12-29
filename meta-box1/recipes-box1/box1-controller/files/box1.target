@@ -1,0 +1,6 @@
+[Unit]
+Description=Box 1 observation services
+Wants=box1-status.service box1-network.service box1-modem.service box1-collector.service box1-rfid.service box1-qr.service box1-display.service box1-input.service box1-storage.service box1-mqtt.service box1-auth.service box1-controller.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for verified Box 1 UART handoff
+PartOf=box1-modem.service
+ConditionPathExists=/etc/ppp/peers/box1
+
+[Path]
+PathExists=/run/box1-modem/ppp.request
+Unit=box1-ppp.service

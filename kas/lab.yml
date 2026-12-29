@@ -1,0 +1,8 @@
+header:
+  version: 14
+
+# Explicit lab-only overlay: local console root login without a password.
+# No SSH server is added. Never use this overlay for a deployed image.
+local_conf_header:
+  box1-lab: |
+    EXTRA_IMAGE_FEATURES:append = " empty-root-password"

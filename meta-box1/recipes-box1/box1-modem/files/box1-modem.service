@@ -1,0 +1,29 @@
+[Unit]
+Description=Box 1 SIM7600 UART and PPP manager
+PartOf=box1.target
+Wants=box1-ppp.path
+
+[Service]
+Type=notify
+WatchdogSec=30s
+ExecStart=/usr/bin/box1-modem --serve
+Restart=on-failure
+RestartSec=5
+User=box1-modem
+Group=box1
+SupplementaryGroups=dialout
+RuntimeDirectory=box1-modem
+RuntimeDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+DevicePolicy=closed
+DeviceAllow=/dev/ttyAMA0 rw
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=24M
+
+[Install]
+WantedBy=multi-user.target
