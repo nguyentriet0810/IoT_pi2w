@@ -12,6 +12,12 @@ Luồng dữ liệu đã triển khai gồm bốn STM32 USB OTG Device qua [CDC 
 
 Xem [kiến trúc libbox1](meta-box1/recipes-libs/libbox1/README.md) và [ba giai đoạn Yocto](docs/deployment/yocto.md) để chọn bring-up, development hoặc production. Profile production là cấu hình cơ sở chờ kiểm tra trên thiết bị.
 
+## Phát triển và phát hành
+
+- [Quản lý nhánh, commit và PR](CONTRIBUTING.md)
+- [Kiểm thử host, CI và phần cứng](docs/testing/README.md)
+- [Phiên bản](VERSION), [thay đổi](CHANGELOG.md) và [phát hành firmware](docs/deployment/release.md)
+
 ## Kiểm tra trên host
 
 Xem [môi trường phát triển và kiểm tra C++](docs/development/host.md) để cài thư viện hệ thống. Chạy ở thư mục gốc trên Linux với CMake 3.21 trở lên.
@@ -22,7 +28,7 @@ make test
 make check
 ```
 
-`make test` build Debug và chạy 8 nhóm CTest. `make check` bổ sung clang-format và clang-tidy, đồng thời chạy lại kiểm thử. Bản debug cho phép mô phỏng thiết bị và tài khoản trong thư mục tạm. Không triển khai các bản host lên Pi.
+`make test` build Debug và chạy 10 nhóm CTest. `make check` bổ sung clang-format và clang-tidy, đồng thời chạy lại kiểm thử. Bản debug cho phép mô phỏng thiết bị và tài khoản trong thư mục tạm. Không triển khai các bản host lên Pi.
 
 Môi trường BitBake riêng dùng chung cache với các máy khác và liên kết trực tiếp đến `meta-box1`. Trong Bash, kiểm tra metadata bằng các lệnh sau.
 

@@ -1,0 +1,93 @@
+name: Production firmware candidate
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing annotated vMAJOR.MINOR.PATCH tag at main HEAD
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: box1-production
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          TAG: ${{ inputs.tag }}
+          ENABLED: ${{ vars.BOX1_ENABLE_RELEASE }}
+        run: |
+          test "$ENABLED" = true || { echo "Configure the isolated Yocto runner and approvals first"; exit 1; }
+          python3 tools/release/firmware.py tag --tag "$TAG"
+
+  checks:
+    needs: validate
+    uses: ./.github/workflows/host.yml
+
+  candidate:
+    needs: checks
+    runs-on: [self-hosted, linux, box1-yocto]
+    environment: yocto-build
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate profiles and build production WIC
+        env:
+          BOX1_BUILD_REVISION: ${{ github.sha }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          python3 -m venv build/kas-tools
+          build/kas-tools/bin/pip install kas==5.0
+          export PATH="$PWD/build/kas-tools/bin:$PATH"
+          export KAS_BUILD_DIR="$PWD/build/yocto"
+          kas shell kas/box1.yml -c "bash '$PWD/tools/build/check-yocto-profiles.sh'"
+          kas build kas/box1.yml:kas/production.yml:kas/release.yml
+          python3 tools/release/firmware.py package --tag "$TAG" \
+            --deploy "$KAS_BUILD_DIR/tmp/deploy/images/raspberrypi0-2w-64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-candidate
+          path: build/releases/${{ inputs.tag }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  draft:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    environment: firmware-hil
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware-candidate
+          path: build/candidate
+      - name: Verify candidate, then create a draft only
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 tools/release/firmware.py verify --tag "$TAG" --bundle build/candidate
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" --verify-tag --draft --title "Box 1 $TAG" \
+            --notes-file build/candidate/release-notes.md build/candidate/*

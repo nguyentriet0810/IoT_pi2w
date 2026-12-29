@@ -7,6 +7,9 @@ SOURCES := apps libs tests
 .PHONY: help setup doctor build debug release test sanitize coverage format format-check lint check clean hooks
 
 help:
+	@echo 'make unit | integration | system   Run one CTest suite'
+	@echo 'make version                      Validate VERSION and CHANGELOG.md'
+	@echo 'make firmware-package | firmware-verify   Check annotated tag and production artifacts'
 	@echo 'make setup          Check host dependencies and install local quality tools'
 	@echo 'make doctor         Check host dependencies and configure debug'
 	@echo 'make build | test   Build debug binaries or build and run CTest'
@@ -34,7 +37,7 @@ build debug: doctor
 	cmake --build --preset host-debug --parallel $(JOBS)
 
 test: build
-	ctest --preset host-debug
+	ctest --preset host-debug --output-junit "$(CURDIR)/build/host-debug/tests.xml"
 
 release:
 	cmake --preset host-release
@@ -43,14 +46,14 @@ release:
 sanitize:
 	cmake --preset host-sanitize
 	cmake --build --preset host-sanitize --parallel $(JOBS)
-	ctest --preset host-sanitize
+	ctest --preset host-sanitize --output-junit "$(CURDIR)/build/host-sanitize/tests.xml"
 
 coverage:
 	cmake --preset host-coverage
 	# Moved sources leave stale gcov notes outside Ninja's current target graph.
 	find build/host-coverage -type f \( -name '*.gcda' -o -name '*.gcno' \) -delete
 	cmake --build --preset host-coverage --clean-first --parallel $(JOBS)
-	ctest --preset host-coverage
+	ctest --preset host-coverage --output-junit "$(CURDIR)/build/host-coverage/tests.xml"
 	mkdir -p build/host-coverage/report
 	$(TOOLS)/gcovr --root . --filter apps/ --filter libs/ --print-summary \
 		--html-details build/host-coverage/report/index.html build/host-coverage
@@ -71,3 +74,13 @@ hooks:
 
 clean:
 	cmake --build --preset host-debug --target clean
+
+.PHONY: unit integration system version firmware-package firmware-verify
+unit integration system: build
+	ctest --preset host-debug -L "^$@$$"
+
+version:
+	python3 tools/release/firmware.py check
+
+firmware-package firmware-verify:
+	python3 tools/release/firmware.py $(patsubst firmware-%,%,$@) --tag "v$$(cat VERSION)"

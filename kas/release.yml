@@ -1,0 +1,9 @@
+header:
+  version: 14
+
+env:
+  BOX1_BUILD_REVISION: null
+
+local_conf_header:
+  box1-release: |
+    INHERIT += "create-spdx"
