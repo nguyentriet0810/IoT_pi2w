@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <atomic>
-#include <box1.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <mosquitto.h>
 using namespace box1;
 namespace {

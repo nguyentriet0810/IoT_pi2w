@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <arpa/inet.h>
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/runtime.hpp>
 #include <future>
 #include <net/if.h>
 #include <poll.h>

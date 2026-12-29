@@ -47,8 +47,9 @@ sanitize:
 
 coverage:
 	cmake --preset host-coverage
-	cmake --build --preset host-coverage --parallel $(JOBS)
-	find build/host-coverage -name '*.gcda' -type f -delete
+	# Moved sources leave stale gcov notes outside Ninja's current target graph.
+	find build/host-coverage -type f \( -name '*.gcda' -o -name '*.gcno' \) -delete
+	cmake --build --preset host-coverage --clean-first --parallel $(JOBS)
 	ctest --preset host-coverage
 	mkdir -p build/host-coverage/report
 	$(TOOLS)/gcovr --root . --filter apps/ --filter libs/ --print-summary \

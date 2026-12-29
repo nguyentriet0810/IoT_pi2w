@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
+#include <box1/config.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <ctime>
 #include <openssl/sha.h>
 using namespace box1;

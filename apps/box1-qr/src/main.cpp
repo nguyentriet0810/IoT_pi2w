@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <poll.h>
 #include <unistd.h>
 using namespace box1;

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include <array>
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <cctype>
 #include <vector>
 using namespace box1;

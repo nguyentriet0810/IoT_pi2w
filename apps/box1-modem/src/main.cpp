@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/runtime.hpp>
 #include <fcntl.h>
 #include <sys/file.h>
 

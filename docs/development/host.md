@@ -35,14 +35,14 @@ Các preset cũng tìm thư viện trong `build/host-deps/usr` nếu có sẵn v
 
 Giảm số tác vụ song song trên máy ít RAM bằng `make test JOBS=2`. Để chạy một nhóm sau khi build, dùng `ctest --preset host-debug -R '^selector$'`. Bộ tích hợp cần PTY, Unix socket và TCP loopback. Khi gặp `bind: Operation not permitted`, kiểm tra quyền tạo socket của môi trường chạy.
 
-Mở `build/host-coverage/report/index.html` để xem từng dòng. Mỗi lần đo sẽ xóa bộ đếm gcov cũ trong build coverage. Không chạy hai lượt coverage cùng lúc. Số liệu chỉ mô tả mã chạy trên host. Cần thử riêng các driver và giao tiếp vật lý trên Pi.
+Mở `build/host-coverage/report/index.html` để xem từng dòng. Mỗi lần đo sẽ dọn cả bộ đếm và dữ liệu ánh xạ gcov cũ rồi biên dịch lại riêng bản coverage để tránh tính cả tệp đã di chuyển. Không chạy hai lượt coverage cùng lúc. Số liệu chỉ mô tả mã chạy trên host. Cần thử riêng các driver và giao tiếp vật lý trên Pi.
 
 ## Quy ước C/C++
 
 - Dùng C++17 cho các service. Giữ tài nguyên trong đối tượng RAII và đặt giới hạn thời gian cho I/O.
 - Giữ ánh xạ chân trong [Device Tree](../hardware/gpio.md). Service gọi libbox1 để truy cập phần cứng.
 - Các preset coi cảnh báo trình biên dịch là lỗi, kể cả che khuất tên và sai chuỗi định dạng. Sửa tại nguồn trước khi cân nhắc ngoại lệ hẹp có giải thích.
-- Khi thêm tệp biên dịch, cập nhật cả CMake và recipe Yocto tương ứng. Viết kiểm thử cho đường chạy thành công và lỗi.
+- Khi thêm tệp trong libbox1, cập nhật CMakeLists.txt của thư viện dùng chung cho host và Yocto. Với service, cập nhật cả CMake và recipe tương ứng. Viết kiểm thử cho đường chạy thành công và lỗi.
 - Chạy `make check` trước khi gửi thay đổi. Khi sửa quản lý bộ nhớ, IPC hoặc tài nguyên, chạy thêm `make sanitize`.
 
 [GitHub Actions](../../.github/workflows/host.yml) kiểm tra khi mở pull request hoặc push lên main và lưu báo cáo coverage. Quy trình chỉ chạy native Linux, không tạo image hoặc SDK.

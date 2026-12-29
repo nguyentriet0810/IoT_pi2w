@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include "iso14443a.hpp"
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <fcntl.h>
 #include <linux/spi/spidev.h>
 #include <sys/ioctl.h>

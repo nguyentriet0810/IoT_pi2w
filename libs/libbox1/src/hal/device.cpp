@@ -1,23 +1,12 @@
 // SPDX-License-Identifier: MIT
-#include "box1.hpp"
 #include "fd.hpp"
-#include <chrono>
+#include <box1/hal.hpp>
 #include <fcntl.h>
 #include <linux/i2c-dev.h>
 #include <sys/ioctl.h>
 #include <termios.h>
 
 namespace box1 {
-long long monotonic_ms() {
-    using namespace std::chrono;
-    return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
-}
-std::string event_id() {
-    auto id = line("/proc/sys/kernel/random/uuid");
-    if (!id || id->size() != 36)
-        throw std::runtime_error("cannot generate event id");
-    return *id;
-}
 Device::~Device() {
     reset();
 }
@@ -91,14 +80,5 @@ void Device::i2c(const Context &ctx, int address) {
 void Device::write_all(const void *data, size_t len) const {
     if (write(fd, data, len) != static_cast<ssize_t>(len))
         throw std::runtime_error("short device write");
-}
-Json identify(const Context &ctx, const std::string &source, const std::string &token) {
-    if (token.empty() || token.size() > 128)
-        return {{"granted", false}};
-    try {
-        return call(ctx, "auth", {{"source", source}, {"token", token}, {"id", event_id()}}, 300);
-    } catch (const std::exception &) {
-        return {{"granted", false}, {"error", "auth_unavailable"}};
-    }
 }
 } // namespace box1

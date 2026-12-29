@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include "command.hpp"
 #include <array>
-#include <box1.hpp>
+#include <box1/config.hpp>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <chrono>
 #include <deque>
 #include <poll.h>

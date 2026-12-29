@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <algorithm>
-#include <box1.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <chrono>
 #include <ctime>
 #include <iostream>

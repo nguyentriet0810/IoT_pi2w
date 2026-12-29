@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include <algorithm>
-#include <box1.hpp>
+#include <box1/core.hpp>
 #include <cerrno>
 #include <deque>
 #include <iostream>

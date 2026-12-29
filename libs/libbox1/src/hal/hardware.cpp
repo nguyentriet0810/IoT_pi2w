@@ -1,32 +1,12 @@
 // SPDX-License-Identifier: MIT
-#include "box1.hpp"
 #include <algorithm>
+#include <box1/config.hpp>
+#include <box1/hal.hpp>
 #include <cctype>
-#include <fstream>
 #include <map>
 #include <vector>
 
 namespace box1 {
-Json load(const fs::path &path) {
-    std::ifstream file(path);
-    if (!file)
-        throw std::runtime_error("cannot read " + path.string());
-    return Json::parse(file);
-}
-
-std::optional<std::string> line(const fs::path &path) {
-    std::ifstream file(path);
-    std::string value;
-    if (!std::getline(file, value))
-        return {};
-    return value;
-}
-
-bool present(const fs::path &path) {
-    std::error_code ec;
-    return fs::exists(path, ec);
-}
-
 // A device may disappear at any point during sysfs enumeration.
 static std::vector<fs::path> entries(const fs::path &directory) {
     std::vector<fs::path> result;

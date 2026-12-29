@@ -31,7 +31,7 @@ Chỉ ba nhóm đầu vào A, B và PWRKEY nằm trong `pinctrl-0`. Các nhóm d
 
 ## Hợp đồng giữa Device Tree và ứng dụng
 
-[libbox1](../../libs/libbox1/src/gpio.cpp) tìm node DT theo thiết bị GPIO đang mở qua `/sys/dev/char/<major>:<minor>/of_node` hoặc `device/of_node`. Thư viện đọc `brcm,pins`, `brcm,function` và `brcm,pull` của các nhóm có tên cố định. Mỗi thuộc tính là một ô 32 bit big-endian. Hai đầu vào được yêu cầu cùng lúc bằng GPIO v2 và đọc theo thứ tự A/B.
+[libbox1](../../libs/libbox1/src/hal/gpio.cpp) tìm node DT theo thiết bị GPIO đang mở qua `/sys/dev/char/<major>:<minor>/of_node` hoặc `device/of_node`. Thư viện đọc `brcm,pins`, `brcm,function` và `brcm,pull` của các nhóm có tên cố định. Mỗi thuộc tính là một ô 32 bit big-endian. Hai đầu vào được yêu cầu cùng lúc bằng GPIO v2 và đọc theo thứ tự A/B.
 
 Thiếu nhóm, sai kích thước ô, sai chế độ, vượt số line hoặc trùng giữa A/B/PWRKEY đều khiến thao tác đọc thất bại. Network báo `requested=unavailable` và `selector_error`, có thể giữ đường mạng cũ nếu vẫn hoạt động. Không có số chân dự phòng trong C++. Thư viện không phát hiện được mọi xung đột dây với các ngoại vi khác.
 
