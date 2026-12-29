@@ -47,4 +47,6 @@ static Json snapshot(const Context &ctx) {
     result["last_pressed"] = pressed;
     return result;
 }
-int main(int argc, char **argv) { return run("input", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("input", argc, argv, snapshot);
+}

@@ -12,15 +12,15 @@ Luồng dữ liệu đã triển khai gồm bốn STM32 USB OTG Device qua [CDC 
 
 ## Kiểm tra trên host
 
-Dùng Linux có trình biên dịch C++17, header GPIO v2, CMake và Ninja. Trên Debian/Ubuntu cần `nlohmann-json3-dev` (từ 3.10), `libsqlite3-dev`, `libmosquitto-dev` và `libssl-dev`. Kiểm thử cần thêm `device-tree-compiler` (dtc, fdtoverlay, fdtget) và dùng Python 3, lệnh `openssl`, PTY, Unix socket và TCP loopback. Các lệnh sau chỉ biên dịch và chạy trên host.
+Xem [môi trường phát triển và kiểm tra C++](docs/development/host.md) để cài thư viện hệ thống. Chạy ở thư mục gốc trên Linux với CMake 3.21 trở lên.
 
 ```sh
-cmake -S . -B build/host -G Ninja -DOPENSSL_ROOT_DIR=/usr -DCMAKE_PREFIX_PATH="$PWD/build/host-deps/usr"
-cmake --build build/host -j 4
-ctest --test-dir build/host --output-on-failure
+make setup
+make test
+make check
 ```
 
-Máy hiện tại dùng một số thư viện giải nén trong `build/host-deps` và OpenSSL hệ thống. Nếu đã cài đủ các gói phát triển, có thể bỏ hai tùy chọn `-D`. Bản kiểm thử trong `build/host` cho phép giả lập thiết bị và tài khoản trong thư mục tạm. Không dùng bản này trên Pi.
+`make test` build Debug và chạy 7 nhóm CTest. `make check` bổ sung clang-format và clang-tidy, đồng thời chạy lại kiểm thử. Bản debug cho phép mô phỏng thiết bị và tài khoản trong thư mục tạm. Không triển khai các bản host lên Pi.
 
 Môi trường BitBake riêng dùng chung cache với các máy khác và liên kết trực tiếp đến `meta-box1`. Trong Bash, kiểm tra metadata bằng các lệnh sau.
 

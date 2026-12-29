@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
 #include <arpa/inet.h>
+#include <box1.hpp>
 #include <future>
 #include <net/if.h>
 #include <poll.h>
@@ -122,4 +122,6 @@ static Json snapshot(const Context &ctx) {
     worker = std::async(std::launch::async, check_path, ctx);
     return cached;
 }
-int main(int argc, char **argv) { return run("network", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("network", argc, argv, snapshot);
+}

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include <box1.hpp>
+#include <ctime>
+#include <memory>
 #include <sqlite3.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
-#include <memory>
-#include <ctime>
 using namespace box1;
 
 namespace {
@@ -196,4 +196,6 @@ static Json snapshot(const Context &ctx) {
     }
     return data;
 }
-int main(int argc, char **argv) { return run("storage", argc, argv, snapshot, handle); }
+int main(int argc, char **argv) {
+    return run("storage", argc, argv, snapshot, handle);
+}

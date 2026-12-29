@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
 #include "iso14443a.hpp"
+#include <box1.hpp>
 #include <fcntl.h>
 #include <linux/spi/spidev.h>
 #include <sys/ioctl.h>
@@ -119,4 +119,6 @@ static Json snapshot(const Context &ctx) {
     result["scans"] = scans;
     return result;
 }
-int main(int argc, char **argv) { return run("rfid", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("rfid", argc, argv, snapshot);
+}

@@ -18,7 +18,9 @@ std::string event_id() {
         throw std::runtime_error("cannot generate event id");
     return *id;
 }
-Device::~Device() { reset(); }
+Device::~Device() {
+    reset();
+}
 void Device::reset(int file) {
     if (fd >= 0)
         close(fd);
@@ -26,7 +28,9 @@ void Device::reset(int file) {
 }
 // Native USB OTG Device CDC ACM exposes a TTY without a physical UART.
 // Retain the existing line coding and disable the Linux line discipline.
-void Device::cdc(const fs::path &path) { cdc(path, false); }
+void Device::cdc(const fs::path &path) {
+    cdc(path, false);
+}
 void Device::cdc(const fs::path &path, bool writable) {
     const int access = writable ? O_RDWR : O_RDONLY;
     Fd handle(check(open(path.c_str(), access | O_NOCTTY | O_NONBLOCK | O_CLOEXEC), "CDC ACM"));

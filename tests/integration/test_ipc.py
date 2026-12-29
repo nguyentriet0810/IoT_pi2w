@@ -10,7 +10,7 @@ import tempfile
 import time
 import unittest
 
-BUILD = Path(os.environ.get("BOX1_BUILD", Path(__file__).resolve().parents[2] / "build/host"))
+BUILD = Path(os.environ.get("BOX1_BUILD", Path(__file__).resolve().parents[2] / "build/host-debug"))
 ROLES = "status network modem collector rfid qr display input storage mqtt auth controller".split()
 
 

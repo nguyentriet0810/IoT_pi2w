@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <box1.hpp>
-#include <openssl/sha.h>
 #include <ctime>
+#include <openssl/sha.h>
 using namespace box1;
 namespace {
 Json last = nullptr;
@@ -79,4 +79,6 @@ static Json snapshot(const Context &ctx) {
             {"commands_enabled", false},
             {"last", last}};
 }
-int main(int argc, char **argv) { return run("auth", argc, argv, snapshot, handle); }
+int main(int argc, char **argv) {
+    return run("auth", argc, argv, snapshot, handle);
+}

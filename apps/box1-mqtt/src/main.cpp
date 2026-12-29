@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
+#include <atomic>
 #include <box1.hpp>
 #include <mosquitto.h>
-#include <atomic>
 using namespace box1;
 namespace {
 struct Publisher {
@@ -65,8 +65,9 @@ struct Publisher {
             self.online = false;
             self.disconnected = true;
         });
-        mosquitto_publish_callback_set(
-            client, [](mosquitto *, void *p, int mid) { static_cast<Publisher *>(p)->ack = mid; });
+        mosquitto_publish_callback_set(client, [](mosquitto *, void *p, int message_id) {
+            static_cast<Publisher *>(p)->ack = message_id;
+        });
         if (mosquitto_tls_set(client, ca.c_str(), nullptr, cert.empty() ? nullptr : cert.c_str(),
                               key.empty() ? nullptr : key.c_str(), nullptr) ||
             mosquitto_tls_insecure_set(client, false) ||
@@ -157,4 +158,6 @@ static Json snapshot(const Context &ctx) {
     result["acknowledged"] = publisher.completed;
     return result;
 }
-int main(int argc, char **argv) { return run("mqtt", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("mqtt", argc, argv, snapshot);
+}

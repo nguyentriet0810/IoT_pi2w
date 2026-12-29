@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: box1-format
+        name: Check Box 1 C/C++ formatting
+        entry: build/dev-tools/bin/clang-format --dry-run --Werror
+        language: system
+        files: ^(apps|libs|tests)/.*\.(c|h|cpp|hpp)$

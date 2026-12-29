@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = Path(os.environ.get("BOX1_BUILD", ROOT / "build/host"))
+BUILD = Path(os.environ.get("BOX1_BUILD", ROOT / "build/host-debug"))
 HW = json.loads((ROOT / "configs/hardware/hardware.json").read_text())
 UIDS = [f"{i:024X}" for i in range(10, 14)]
 

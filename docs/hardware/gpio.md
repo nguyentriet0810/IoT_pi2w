@@ -43,4 +43,4 @@ SPI0 dùng `spi0-1cs`, UART và I²C dùng cấu hình BSP. SPI1 tùy chọn dù
 
 ## Kiểm tra trên host
 
-Chạy `ctest --test-dir build/host -R 'selector|overlays' --output-on-failure`. Test cần `dtc`, `fdtoverlay` và `fdtget`. Nó ghép DT nền mô phỏng, đối chiếu các nhóm với sơ đồ và thử thay ô DT trong sysfs mô phỏng. Vẫn cần kiểm tra firmware áp dụng tham số và trạng thái điện trên Pi.
+Chạy `ctest --preset host-debug -R 'selector|overlays' --output-on-failure`. Test cần `dtc`, `fdtoverlay` và `fdtget`. Nó ghép DT nền mô phỏng, đối chiếu các nhóm với sơ đồ và thử thay ô DT trong sysfs mô phỏng. Vẫn cần kiểm tra firmware áp dụng tham số và trạng thái điện trên Pi.

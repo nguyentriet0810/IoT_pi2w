@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <box1.hpp>
 #include <algorithm>
+#include <box1.hpp>
 #include <cerrno>
 #include <deque>
 #include <iostream>
@@ -9,7 +9,9 @@
 #include <unistd.h>
 
 namespace box1 {
-inline Json rejected(const std::string &error) { return {{"ok", false}, {"error", error}}; }
+inline Json rejected(const std::string &error) {
+    return {{"ok", false}, {"error", error}};
+}
 
 // All access is serialized by the collector's event loop. Only keep bounded
 // status records, never the original command arguments, after completion.

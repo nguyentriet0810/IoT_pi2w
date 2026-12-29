@@ -1,0 +1,38 @@
+name: Box 1 host checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JOBS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build python3-venv openssl device-tree-compiler \
+            nlohmann-json3-dev libsqlite3-dev libmosquitto-dev libssl-dev
+          make setup
+      - run: make format-check
+      - run: make test
+      - run: make release
+      - run: make lint
+      - run: make sanitize
+      - run: make coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-coverage
+          path: build/host-coverage/report/
+          if-no-files-found: error

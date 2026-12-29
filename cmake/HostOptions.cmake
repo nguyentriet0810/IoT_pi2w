@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+option(BOX1_WARNINGS_AS_ERRORS "Fail host builds on compiler warnings" OFF)
+option(BOX1_SANITIZE "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(BOX1_COVERAGE "Instrument host tests for gcov" OFF)
+
+if(BOX1_COVERAGE AND BOX1_SANITIZE)
+    message(FATAL_ERROR "Use separate coverage and sanitizer builds")
+endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang)$")
+    add_compile_options(-Wall -Wextra -Wpedantic -Wformat=2 -Wshadow)
+    if(BOX1_WARNINGS_AS_ERRORS)
+        add_compile_options(-Werror)
+    endif()
+    if(BOX1_SANITIZE)
+        add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer
+                            -fno-sanitize-recover=all)
+        add_link_options(-fsanitize=address,undefined)
+    endif()
+elseif(BOX1_SANITIZE OR BOX1_WARNINGS_AS_ERRORS)
+    message(FATAL_ERROR "Strict and sanitizer profiles require GCC or Clang")
+endif()
+
+if(BOX1_COVERAGE)
+    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        message(FATAL_ERROR "Use GCC with the gcov coverage profile")
+    endif()
+    add_compile_options(--coverage -fprofile-abs-path)
+    add_link_options(--coverage)
+endif()

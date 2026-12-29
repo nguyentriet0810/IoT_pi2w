@@ -3,9 +3,9 @@
 #include <array>
 #include <filesystem>
 #include <functional>
+#include <nlohmann/json.hpp>
 #include <optional>
 #include <string>
-#include <nlohmann/json.hpp>
 
 namespace box1 {
 namespace fs = std::filesystem;
@@ -26,7 +26,7 @@ Json inventory(const Context &ctx);
 Json inventory(const Context &ctx, const Json &config);
 Json links(const Context &ctx);
 Json cards(const Context &ctx);
-std::array<unsigned, 2> selector_pins(const fs::path& controller, unsigned lines);
+std::array<unsigned, 2> selector_pins(const fs::path &controller, unsigned lines);
 Json selector(const Context &ctx);
 Json debounce(const Json &codes, const std::function<unsigned()> &sample);
 Json query(const fs::path &runtime, const std::string &service);

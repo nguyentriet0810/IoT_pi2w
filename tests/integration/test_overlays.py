@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = Path(os.environ.get("BOX1_BUILD", ROOT / "build/host"))
+BUILD = Path(os.environ.get("BOX1_BUILD", ROOT / "build/host-debug"))
 DTS = ROOT / "meta-box1/recipes-bsp/box1-overlays/files"
 
 
