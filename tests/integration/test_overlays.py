@@ -85,6 +85,16 @@ class OverlayTests(unittest.TestCase):
         self.assertEqual(self.cells("/gpio/box1-sd-data-pins", "brcm,pins"),
                          [pins["SD_EXT_" + n] for n in ("MISO", "MOSI", "SCLK")])
 
+    def test_sd_override_updates_both_chip_select_references(self):
+        sd = self.tmp / "box1-sd-spi.dtbo"
+        pin = run("fdtget", sd, "/__symbols__", "box1_sd_cs_pin")
+        bus = "/fragment@2/__overlay__"
+        first, second = (int(run("fdtget", sd, node, "phandle")) for node in (pin, bus))
+        raw = run("fdtget", "-t", "bx", sd, "/__overrides__", "cs_pin")
+        expected = (struct.pack(">I", first) + b"brcm,pins:0\0" +
+                    struct.pack(">I", second) + b"cs-gpios:4\0")
+        self.assertEqual(bytes(int(x, 16) for x in raw.split()), expected)
+
     def test_remap_and_invalid_cells(self):
         a = self.node / "box1-mode-a/brcm,pins"
         b = self.node / "box1-mode-b/brcm,pins"

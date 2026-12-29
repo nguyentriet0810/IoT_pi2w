@@ -28,7 +28,7 @@
 
     fragment@2 {
         target = <&spi1>;
-        box1_spi1: __overlay__ {
+        __overlay__ {
             #address-cells = <1>;
             #size-cells = <0>;
             pinctrl-names = "default";
@@ -47,6 +47,7 @@
     };
 
     __overrides__ {
-        cs_pin = <&box1_sd_cs_pin>,"brcm,pins:0", <&box1_spi1>,"cs-gpios:4";
+        /* A path reference avoids exporting __overlay__ as a symbol on libfdt 1.7.0. */
+        cs_pin = <&box1_sd_cs_pin>,"brcm,pins:0", <&{/fragment@2/__overlay__}>,"cs-gpios:4";
     };
 };
