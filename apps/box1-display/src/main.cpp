@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
 #include <array>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <cctype>
 #include <vector>
 using namespace box1;
@@ -104,4 +106,6 @@ static Json snapshot(const Context &ctx) {
     }
     return result;
 }
-int main(int argc, char **argv) { return run("display", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("display", argc, argv, snapshot);
+}

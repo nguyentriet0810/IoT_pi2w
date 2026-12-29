@@ -1,0 +1,70 @@
+name: Box 1 host checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Host / ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [quality, debug, sanitize, coverage]
+    env:
+      JOBS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build python3-venv openssl device-tree-compiler \
+            nlohmann-json3-dev libsqlite3-dev libmosquitto-dev libssl-dev
+      - if: matrix.suite == 'quality'
+        run: |
+          make setup
+          make version
+          make format-check
+          bash -n tools/build/check-yocto-profiles.sh
+          sh -n tests/hil/boot-smoke.sh
+          make lint
+      - if: matrix.suite == 'debug'
+        run: |
+          make test
+          make release
+      - if: matrix.suite == 'sanitize'
+        run: make sanitize
+      - if: matrix.suite == 'coverage'
+        run: |
+          make setup
+          make coverage
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite != 'quality'
+        with:
+          name: host-${{ matrix.suite }}
+          path: |
+            build/host-*/tests.xml
+            build/host-coverage/report/
+          retention-days: 14
+
+  profiles:
+    name: Validate kas profiles
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv build/kas-tools
+          build/kas-tools/bin/pip install kas==5.0
+          PATH="$PWD/build/kas-tools/bin:$PATH" tools/build/check-kas.sh

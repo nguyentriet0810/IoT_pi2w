@@ -45,4 +45,9 @@
             };
         };
     };
+
+    __overrides__ {
+        /* A path reference avoids exporting __overlay__ as a symbol on libfdt 1.7.0. */
+        cs_pin = <&box1_sd_cs_pin>,"brcm,pins:0", <&{/fragment@2/__overlay__}>,"cs-gpios:4";
+    };
 };

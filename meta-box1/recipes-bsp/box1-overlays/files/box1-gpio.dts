@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: MIT
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&gpio>;
+        __overlay__ {
+            // Pi Zero 2 W. Only these three groups apply at boot.
+            pinctrl-names = "default";
+            pinctrl-0 = <&box1_mode_a &box1_mode_b &box1_pwrkey>;
+
+            box1_mode_a: box1-mode-a {
+                brcm,pins = <5>;
+                brcm,function = <0>; /* input */
+                brcm,pull = <1>; /* pull down */
+            };
+            box1_mode_b: box1-mode-b {
+                brcm,pins = <6>;
+                brcm,function = <0>; /* input */
+                brcm,pull = <1>; /* pull down */
+            };
+            box1_pwrkey: box1-pwrkey {
+                brcm,pins = <4>;
+                brcm,function = <0>; /* input */
+                brcm,pull = <1>; /* pull down */
+            };
+            // Unselected groups document future wiring without claiming pins.
+            box1_rfid_reset: box1-rfid-reset {
+                brcm,pins = <25>;
+                brcm,function = <0>; /* input */
+            };
+            box1_pcf_int: box1-pcf-int {
+                brcm,pins = <22>;
+                brcm,function = <0>; /* input */
+            };
+            box1_sd_detect: box1-sd-detect {
+                brcm,pins = <23>;
+                brcm,function = <0>; /* input */
+            };
+            box1_rfid_irq: box1-rfid-irq {
+                brcm,pins = <24>;
+                brcm,function = <0>; /* input */
+            };
+        };
+    };
+
+    __overrides__ {
+        mode_a = <&box1_mode_a>,"brcm,pins:0";
+        mode_b = <&box1_mode_b>,"brcm,pins:0";
+        pwrkey = <&box1_pwrkey>,"brcm,pins:0";
+        rfid_reset = <&box1_rfid_reset>,"brcm,pins:0";
+        pcf_int = <&box1_pcf_int>,"brcm,pins:0";
+        sd_detect = <&box1_sd_detect>,"brcm,pins:0";
+        rfid_irq = <&box1_rfid_irq>,"brcm,pins:0";
+    };
+};

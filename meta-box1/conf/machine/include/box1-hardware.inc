@@ -24,8 +24,10 @@ RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/spi0-1cs.dtbo"
 
 # Keep the external SD on SPI1 disabled until the socket is ready. Do not also load
 # spi1-1cs: this project supplies an MMC node instead of spidev on SPI1 CS0.
+# Comma-separated firmware overrides, e.g. mode_a=12,mode_b=13
+BOX1_GPIO_PARAMS ?= ""
 BOX1_ENABLE_SD_SPI ?= "0"
 BOX1_ENABLE_DS3231 ?= "0"
-RPI_EXTRA_CONFIG:append = "\n[all]\ndtoverlay=disable-bt\ndtoverlay=spi0-1cs\ndtparam=i2c_arm_baudrate=100000\ngpio=4-6=ip,pd\n"
+RPI_EXTRA_CONFIG:append = "\n[all]\ndtoverlay=disable-bt\ndtoverlay=spi0-1cs\ndtparam=i2c_arm_baudrate=100000\ndtoverlay=box1-gpio${@',' + d.getVar('BOX1_GPIO_PARAMS') if d.getVar('BOX1_GPIO_PARAMS') else ''}\n"
 RPI_EXTRA_CONFIG:append = "${@r'dtoverlay=box1-sd-spi\n' if d.getVar('BOX1_ENABLE_SD_SPI') == '1' else ''}"
 RPI_EXTRA_CONFIG:append = "${@r'dtoverlay=i2c-rtc,ds3231\n' if d.getVar('BOX1_ENABLE_DS3231') == '1' else ''}"

@@ -22,6 +22,6 @@ Layer ứng dụng của Box 1 dành cho `raspberrypi0-2w-64` trên Yocto Wrynos
 
 ## Quy ước tài liệu
 
-README nằm cạnh recipe, ngoài `files/`. Mẫu `BBFILES` chỉ lấy `recipes-*/*/*.bb` và `recipes-*/*/*.bbappend`. Các `SRC_URI` hiện tại nêu từng tệp và không đưa Markdown vào đầu vào tác vụ. Nếu sau này đổi sang thu cả thư mục hoặc cài tài liệu bằng `do_install`, cần kiểm tra lại phạm vi đóng gói.
+README nằm cạnh recipe, ngoài `files/`. Mẫu `BBFILES` chỉ lấy `recipes-*/*/*.bb` và `recipes-*/*/*.bbappend`. Recipe libbox1 lấy CMakeLists.txt, include/ và src/ từ thư viện. Các bài kiểm thử host nằm riêng trong tests/.
 
 Xem thêm `README.md` và `docs/handover.md` tại thư mục gốc của dự án build Zero 2 W. Chỉ build image hoặc SDK khi chủ dự án cho phép.

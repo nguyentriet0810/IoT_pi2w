@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
+#include <box1/hal.hpp>
+#include <box1/runtime.hpp>
 #include <fcntl.h>
 #include <sys/file.h>
 
-#include <unistd.h>
-#include <poll.h>
 #include <cstdio>
+#include <poll.h>
+#include <unistd.h>
 
 using namespace box1;
 namespace {
@@ -132,4 +133,6 @@ static Json snapshot(const Context &ctx) {
             {"ppp_handoff", modem.handed_off},
             {"pwrkey_control", false}};
 }
-int main(int argc, char **argv) { return run("modem", argc, argv, snapshot); }
+int main(int argc, char **argv) {
+    return run("modem", argc, argv, snapshot);
+}

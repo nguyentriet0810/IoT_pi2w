@@ -1,0 +1,58 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "host",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "CMAKE_PREFIX_PATH": "${sourceDir}/build/host-deps/usr",
+        "OPENSSL_ROOT_DIR": "/usr",
+        "BUILD_TESTING": true,
+        "BOX1_WARNINGS_AS_ERRORS": true
+      }
+    },
+    { "name": "host-debug", "inherits": "host" },
+    {
+      "name": "host-release",
+      "binaryDir": "${sourceDir}/build/native-release",
+      "inherits": "host",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "BUILD_TESTING": false }
+    },
+    {
+      "name": "host-sanitize",
+      "inherits": "host",
+      "cacheVariables": { "BOX1_SANITIZE": true }
+    },
+    {
+      "name": "host-coverage",
+      "inherits": "host",
+      "cacheVariables": { "BOX1_COVERAGE": true }
+    },
+    {
+      "name": "host-lint",
+      "inherits": "host",
+      "cacheVariables": { "CMAKE_DISABLE_PRECOMPILE_HEADERS": true }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host-debug", "configurePreset": "host-debug" },
+    { "name": "host-release", "configurePreset": "host-release" },
+    { "name": "host-sanitize", "configurePreset": "host-sanitize" },
+    { "name": "host-coverage", "configurePreset": "host-coverage" }
+  ],
+  "testPresets": [
+    {
+      "name": "host-debug",
+      "configurePreset": "host-debug",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    },
+    { "name": "host-sanitize", "inherits": "host-debug", "configurePreset": "host-sanitize" },
+    { "name": "host-coverage", "inherits": "host-debug", "configurePreset": "host-coverage" }
+  ]
+}

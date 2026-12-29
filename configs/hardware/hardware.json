@@ -1,7 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "profile": "bringup",
-  "numbering": "BCM",
   "gpio_actions_on_startup": false,
   "modem": {
     "model": "SIM7600CE-T",
@@ -9,20 +8,22 @@
     "baudrate_candidate": 921600,
     "baudrate_verified": false,
     "ppp_verified": false,
-    "tx": {"bcm": 14, "header_pin": 8},
-    "rx": {"bcm": 15, "header_pin": 10},
-    "pwrkey_driver": {"bcm": 4, "header_pin": 7, "active_level_candidate": 1, "circuit_verified": false}
+    "pwrkey_driver": {
+      "active_level_candidate": 1,
+      "circuit_verified": false
+    }
   },
   "network_selector": {
-    "a": {"bcm": 5, "header_pin": 29},
-    "b": {"bcm": 6, "header_pin": 31},
-    "codes": {"00": "auto", "01": "wifi", "10": "4g", "11": "error"}
+    "codes": {
+      "00": "auto",
+      "01": "wifi",
+      "10": "4g",
+      "11": "error"
+    }
   },
   "i2c": {
     "bus": 1,
     "frequency_hz": 100000,
-    "sda": {"bcm": 2, "header_pin": 3},
-    "scl": {"bcm": 3, "header_pin": 5},
     "ds3231_address": "0x68",
     "sh1106_address": null,
     "pcf8574_address": null
@@ -30,27 +31,27 @@
   "rfid": {
     "model": null,
     "device": "/dev/spidev0.0",
-    "cs": {"bcm": 8, "header_pin": 24},
-    "miso": {"bcm": 9, "header_pin": 21},
-    "mosi": {"bcm": 10, "header_pin": 19},
-    "sclk": {"bcm": 11, "header_pin": 23},
-    "reset": {"bcm": 25, "header_pin": 22, "active_level": null}
+    "reset": {
+      "active_level": null
+    }
   },
   "external_sd": {
     "bus": 1,
     "chip_select": 0,
     "driver": "mmc_spi",
     "filesystem": null,
-    "mount_point": null,
-    "cs": {"bcm": 18, "header_pin": 12},
-    "miso": {"bcm": 19, "header_pin": 35},
-    "mosi": {"bcm": 20, "header_pin": 38},
-    "sclk": {"bcm": 21, "header_pin": 40}
+    "mount_point": null
   },
   "optional_inputs": {
-    "pcf8574_int": {"bcm": 22, "header_pin": 15, "enabled": false},
-    "sd_card_detect": {"bcm": 23, "header_pin": 16, "enabled": false},
-    "rfid_irq": {"bcm": 24, "header_pin": 18, "enabled": false}
+    "pcf8574_int": {
+      "enabled": false
+    },
+    "sd_card_detect": {
+      "enabled": false
+    },
+    "rfid_irq": {
+      "enabled": false
+    }
   },
   "usb_boxes": {
     "maximum_count": 4,

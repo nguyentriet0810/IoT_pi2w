@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
-#include <box1.hpp>
 #include "command.hpp"
 #include <array>
+#include <box1/config.hpp>
+#include <box1/hal.hpp>
+#include <box1/ipc.hpp>
+#include <box1/runtime.hpp>
 #include <chrono>
 #include <deque>
 #include <poll.h>
@@ -225,4 +228,6 @@ static Json snapshot(const Context &ctx) {
     }
     return data;
 }
-int main(int argc, char **argv) { return run("collector", argc, argv, snapshot, handle); }
+int main(int argc, char **argv) {
+    return run("collector", argc, argv, snapshot, handle);
+}

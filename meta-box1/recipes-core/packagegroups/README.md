@@ -1,17 +1,12 @@
-# packagegroup-box1-bringup
+# Nhóm gói Box 1
 
-[Recipe packagegroup](packagegroup-box1-bringup.bb) tập hợp phụ thuộc chạy qua `RDEPENDS`. [Image](../images/README.md) dùng gói này để đưa các chương trình vào rootfs.
-
-| Mục đích | Gói khai báo trực tiếp |
+| Recipe | Trách nhiệm |
 |---|---|
-| Box 1 | [Cấu hình nền tảng](../box1-platform-config/README.md), [status](../box1-status/README.md), [11 service](../../recipes-box1/README.md) |
-| Mạng và modem | `iproute2`, `wpa-supplicant`, `wpa-supplicant-cli`, `ppp` |
-| TLS và MQTT | `ca-certificates`, `openssl-bin`, `mosquitto-clients` |
-| Bus, USB và GPIO | `i2c-tools`, `usbutils`, `libgpiod-tools` |
-| Đĩa và cơ sở dữ liệu | `util-linux-blkid`, `util-linux-lsblk`, `sqlite3` |
+| [base](packagegroup-box1-base.bb) | Cấu hình nền tảng, status, CA, iproute2, PPP và wpa-supplicant |
+| [apps](packagegroup-box1-apps.bb) | 11 service ứng dụng. Mỗi recipe khai báo thư viện và công cụ cần lúc chạy |
+| [bringup](packagegroup-box1-bringup.bb) | Base, apps và công cụ kiểm tra I²C, GPIO, USB, MQTT, TLS, SQLite, Wi-Fi và đĩa |
+| [debug](packagegroup-box1-debug.bb) | GDB và strace cho image dev |
 
-## Khi thêm service
-
-Khai báo gói chạy ở đây và thư viện biên dịch trong recipe của service. Nếu service chạy cùng nhóm, cập nhật [box1.target](../../recipes-box1/box1-controller/files/box1.target), tài khoản trong [libbox1.bb](../../recipes-libs/libbox1/libbox1.bb) và quyền unit. Sau khi được phép build, kiểm tra tên gói trong manifest và trạng thái unit trên Pi. Có công cụ Wi-Fi trong image chưa đủ để kết luận firmware đã có.
+Khi thêm service, cập nhật apps, [box1.target](../../recipes-box1/box1-controller/files/box1.target), tài khoản trong [libbox1.bb](../../recipes-libs/libbox1/libbox1.bb) và quyền unit. Giữ công cụ chẩn đoán riêng khỏi phụ thuộc runtime. Kiểm tra [ma trận các image](../../../docs/deployment/yocto.md) và xác nhận manifest sau build.
 
 [Về nhóm recipe](../README.md) · [Mục lục layer](../../README.md)

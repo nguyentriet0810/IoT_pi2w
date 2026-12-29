@@ -5,4 +5,5 @@ header:
 # No SSH server is added. Never use this overlay for a deployed image.
 local_conf_header:
   box1-lab: |
+    BOX1_LAB = "1"
     EXTRA_IMAGE_FEATURES:append = " empty-root-password"

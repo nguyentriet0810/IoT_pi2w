@@ -1,5 +1,7 @@
 # box1-overlays
 
+[box1-gpio.dts](files/box1-gpio.dts) luôn được nạp để cấu hình công tắc mạng và PWRKEY. Xem [tham số GPIO](../../../docs/hardware/gpio.md).
+
 [Recipe](box1-overlays.bb) dùng lớp `devicetree` để biên dịch [box1-sd-spi.dts](files/box1-sd-spi.dts) cho Zero 2 W. [Image](../../recipes-core/images/README.md) đưa `box1-sd-spi.dtbo` vào phân vùng boot.
 
 | Tín hiệu | BCM | Cấu hình trong DTS |
