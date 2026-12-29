@@ -3,6 +3,16 @@
 #include <iostream>
 
 int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--read-dt") {
+        try {
+            const auto pins = box1::selector_pins(argv[2], 54);
+            std::cout << pins[0] << " " << pins[1] << '\n';
+            return 0;
+        } catch (const std::exception& e) {
+            std::cerr << e.what() << '\n';
+            return 5;
+        }
+    }
     if (argc != 2) return 1;
     auto config = box1::load(argv[1]);
     auto codes = config.at("network_selector").at("codes");

@@ -3,7 +3,7 @@ SUMMARY = "Box 1 shared C++ runtime, device discovery and local IPC"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 FILESEXTRAPATHS:prepend := "${BOX1_PROJECT_ROOT}/libs/libbox1/include/box1:${BOX1_PROJECT_ROOT}/libs/libbox1/src:"
-SRC_URI = "file://box1.hpp file://fd.hpp file://runtime.cpp file://hardware.cpp file://device.cpp"
+SRC_URI = "file://box1.hpp file://fd.hpp file://runtime.cpp file://hardware.cpp file://gpio.cpp file://device.cpp"
 S = "${UNPACKDIR}"
 DEPENDS = "nlohmann-json"
 
@@ -26,7 +26,7 @@ USERADD_PARAM:${PN} = " \
 
 do_compile() {
     ${CXX} ${CPPFLAGS} ${CXXFLAGS} -std=c++17 -fPIC -shared \
-        ${S}/hardware.cpp ${S}/device.cpp ${S}/runtime.cpp ${LDFLAGS} -Wl,-soname,libbox1.so.1 -o libbox1.so.1
+        ${S}/hardware.cpp ${S}/gpio.cpp ${S}/device.cpp ${S}/runtime.cpp ${LDFLAGS} -Wl,-soname,libbox1.so.1 -o libbox1.so.1
 }
 
 do_install() {

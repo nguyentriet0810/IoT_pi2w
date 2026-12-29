@@ -12,7 +12,7 @@ Luồng dữ liệu đã triển khai gồm bốn STM32 USB OTG Device qua [CDC 
 
 ## Kiểm tra trên host
 
-Dùng Linux có trình biên dịch C++17, header GPIO v2, CMake và Ninja. Trên Debian/Ubuntu cần `nlohmann-json3-dev` (từ 3.10), `libsqlite3-dev`, `libmosquitto-dev` và `libssl-dev`. Kiểm thử dùng Python 3, lệnh `openssl`, PTY, Unix socket và TCP loopback. Các lệnh sau chỉ biên dịch và chạy trên host.
+Dùng Linux có trình biên dịch C++17, header GPIO v2, CMake và Ninja. Trên Debian/Ubuntu cần `nlohmann-json3-dev` (từ 3.10), `libsqlite3-dev`, `libmosquitto-dev` và `libssl-dev`. Kiểm thử cần thêm `device-tree-compiler` (dtc, fdtoverlay, fdtget) và dùng Python 3, lệnh `openssl`, PTY, Unix socket và TCP loopback. Các lệnh sau chỉ biên dịch và chạy trên host.
 
 ```sh
 cmake -S . -B build/host -G Ninja -DOPENSSL_ROOT_DIR=/usr -DCMAKE_PREFIX_PATH="$PWD/build/host-deps/usr"
@@ -54,7 +54,7 @@ Dịch vụ `box1-status` chạy bằng tài khoản tạm của systemd và tha
 apps/                 mã nguồn 12 dịch vụ C++17
 libs/libbox1/         thư viện dùng chung, IPC và truy cập thiết bị
 configs/defaults/     JSON mặc định cho từng dịch vụ
-configs/hardware/     sơ đồ GPIO và định danh STM32
+configs/hardware/     cấu hình ngoại vi và định danh STM32
 meta-box1/            layer Yocto, recipe, unit systemd, kernel và BSP
 kas/                  cấu hình build cơ sở và tùy chọn lab, RTC, SD SPI
 tests/unit/           kiểm thử C++ cho RFID và bộ chọn mạng
@@ -103,7 +103,7 @@ Profile này bật `box1-sd-spi.dtbo`, dùng `mmc_spi`, không tạo `spidev1.0`
 
 ## Cấu hình phần cứng
 
-Nguồn cấu hình là `configs/hardware/hardware.json`, được cài vào `/etc/box1/hardware.json`. Tổng 16 GPIO cơ bản và 3 đầu vào tùy chọn khớp `docs/architecture/design.md`. JSON là dữ liệu tham chiếu, không tự tác động chân GPIO.
+[Hướng dẫn đổi GPIO](docs/hardware/gpio.md) mô tả cách đổi công tắc qua `dtoverlay=box1-gpio,mode_a=13,mode_b=12`. [Overlay](meta-box1/recipes-bsp/box1-overlays/files/box1-gpio.dts) định nghĩa chân mặc định. `configs/hardware/hardware.json` giữ thông số thiết bị và bảng mã công tắc, được cài tại `/etc/box1/hardware.json`.
 
 Giữ GPIO16/17 dự phòng flow control modem. Sơ đồ PWRKEY, reset RFID, địa chỉ OLED/PCF8574, PPP và baudrate vẫn cần xác nhận. Quy tắc udev đặt alias `/dev/box1/by-serial/<USB serial>`; chỉ nhận serial đủ 24 ký tự hex. UID chưa phải bằng chứng xác thực thiết bị.
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
+#include <array>
 #include <filesystem>
 #include <functional>
 #include <optional>
@@ -25,6 +26,7 @@ Json inventory(const Context &ctx);
 Json inventory(const Context &ctx, const Json &config);
 Json links(const Context &ctx);
 Json cards(const Context &ctx);
+std::array<unsigned, 2> selector_pins(const fs::path& controller, unsigned lines);
 Json selector(const Context &ctx);
 Json debounce(const Json &codes, const std::function<unsigned()> &sample);
 Json query(const fs::path &runtime, const std::string &service);

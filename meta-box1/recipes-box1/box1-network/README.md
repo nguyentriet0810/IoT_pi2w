@@ -6,14 +6,14 @@
 
 Trong `/etc/box1/network.json`, điền `probe_ipv4` dạng IPv4 số, `probe_port` mặc định 8883, tên hai interface khác nhau (`wlan0` và `ppp0` mặc định). Đặt `mode=active`. Mỗi chu kỳ 2000 ms khởi chạy phép đo bất đồng bộ. Truy vấn trong lúc đo có thể trả kết quả lần trước.
 
-| BCM5/BCM6 | Yêu cầu | Hành vi |
+| A/B | Yêu cầu | Hành vi |
 |---|---|---|
 | 00 | `auto` | Ưu tiên Wi-Fi. Khi 4G còn tốt, đợi Wi-Fi ổn định 15 giây trước khi quay về |
 | 01 | `wifi` | Chỉ thử Wi-Fi |
 | 10 | `4g` | Chỉ thử mạng di động |
 | 11 | lỗi | Giữ đường cũ nếu còn tốt, nếu mất kết nối thì để trống |
 
-`selector=gpio` dùng `gpiochip` và chống dội 100 ms. Có thể chọn cố định `auto`, `wifi` hoặc `4g` khi chưa lắp công tắc. Kiểm tra BCM5/6 đúng chip và quyền thiết bị.
+`selector=gpio` dùng `gpiochip` và chống dội 100 ms. Có thể chọn cố định `auto`, `wifi` hoặc `4g` khi chưa lắp công tắc. Kiểm tra [overlay GPIO](../../../docs/hardware/gpio.md) và quyền thiết bị.
 
 ## Kiểm tra trên Pi
 

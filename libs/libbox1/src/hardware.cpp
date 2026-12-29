@@ -1,16 +1,10 @@
 // SPDX-License-Identifier: MIT
 #include "box1.hpp"
-#include "fd.hpp"
 #include <algorithm>
 #include <cctype>
-#include <cstdio>
 #include <map>
 #include <vector>
-#include <fcntl.h>
 #include <fstream>
-#include <linux/gpio.h>
-#include <sys/ioctl.h>
-#include <thread>
 
 namespace box1 {
 Json load(const fs::path& path) {
@@ -132,43 +126,5 @@ Json links(const Context& ctx) {
         result[path.filename().string()] = state ? Json(*state) : Json(nullptr);
     }
     return result;
-}
-
-Json debounce(const Json& codes, const std::function<unsigned()>& sample) {
-    unsigned previous = 4, count = 0;
-    for (int i = 0; i < 50; ++i) {
-        const unsigned value = sample();
-        if (value > 3) throw std::runtime_error("invalid GPIO sample");
-        count = value == previous ? count + 1 : 1;
-        previous = value;
-        if (count == 6) {
-            constexpr const char* bits[] = {"00", "01", "10", "11"};
-            auto key = bits[value];
-            return {{"ab", key}, {"requested", codes.at(key)}};
-        }
-    }
-    return {{"ab", nullptr}, {"requested", "unstable"}};
-}
-
-Json selector(const Context& ctx) {
-    const auto& config = ctx.hardware.at("network_selector");
-    if (config.at("a").at("bcm") != 5 || config.at("b").at("bcm") != 6)
-        throw std::runtime_error("unexpected selector pins");
-    Fd chip(check(open(ctx.gpiochip.c_str(), O_RDONLY | O_CLOEXEC), "open gpiochip"));
-    gpio_v2_line_request req{};
-    req.offsets[0] = 5;
-    req.offsets[1] = 6;
-    req.num_lines = 2;
-    req.config.flags = GPIO_V2_LINE_FLAG_INPUT;
-    std::snprintf(req.consumer, sizeof(req.consumer), "box1-mode");
-    check(ioctl(chip.value, GPIO_V2_GET_LINE_IOCTL, &req), "request BCM5/6");
-    Fd lines(req.fd);
-    return debounce(config.at("codes"), [&] {
-        std::this_thread::sleep_for(std::chrono::milliseconds(20));
-        gpio_v2_line_values pair{};
-        pair.mask = 3;
-        check(ioctl(lines.value, GPIO_V2_LINE_GET_VALUES_IOCTL, &pair), "read BCM5/6");
-        return unsigned(((pair.bits & 1) << 1) | ((pair.bits >> 1) & 1));
-    });
 }
 } // namespace box1

@@ -5,7 +5,7 @@ Cập nhật ngày 17/12/2026. Phạm vi theo [design.md](../architecture/design
 ## Kiểm tra đã thực hiện trên workspace
 
 - Đọc được bốn tệp YAML. Năm revision nguồn trong cấu hình kas khớp môi trường BitBake riêng.
-- Đối chiếu JSON với `docs/architecture/design.md`: 16 GPIO cơ bản và 3 tùy chọn, không trùng BCM/chân vật lý.
+- Đối chiếu sơ đồ mặc định và [overlay GPIO](gpio.md): 16 GPIO cơ bản và 3 tùy chọn, không trùng BCM/chân vật lý.
 - `dtc` biên dịch overlay SD không cảnh báo. `fdtoverlay` ghép được vào một DT nền mô phỏng có các symbol `gpio`, `aux`, `spi1`; kiểm tra node MMC, CS GPIO18 và trần clock 4 MHz. Đây không phải DT thực của board hay thử phần cứng.
 - BitBake trực tiếp nhận 7 layer, parse 3.002 tệp recipe không lỗi và xuất đồ thị phụ thuộc của `box1-bringup-image`. Chưa chạy kas.
 - Sáu nhóm CTest đạt ba lượt liên tiếp trên host. [Thử bốn cổng CDC giả lập](../../tests/integration/test_active.py) ở nhịp 500 ms, mỗi Box gửi 10 mẫu với payload 3.000 byte. SQLite nhận đủ 40 mẫu mỗi lượt, đúng UID và thứ tự từng Box. Kiểm thử riêng bao gồm [gửi lệnh hai chiều và ACK](../../tests/integration/test_commands.py), khung lỗi, mất storage, gửi lại khi mất PUBACK và từ chối chứng chỉ sai tên.
@@ -46,7 +46,7 @@ Xem [cách chạy nhóm service và kiểm tra IPC](../architecture/services.md)
 
 Trên Pi, dùng `box1-status` để đọc ngay hoặc `cat /run/box1/status.json` để xem kết quả gần nhất. Kiểm tra `time_unix` để phát hiện trạng thái cũ. `nodes` chỉ báo sự tồn tại của node, `links` là trạng thái interface do kernel báo. Chưa thể suy ra kết nối Internet hay MQTT. `spi_mmc` chỉ liệt kê đĩa có driver `mmc_spi` trong đường dẫn sysfs. Mảng trống có thể do chưa bật overlay hoặc chưa nhận thẻ.
 
-Sau khi kiểm tra công tắc, dùng `gpiodetect` và `gpioinfo` để xác định chip chứa BCM5/6. Nếu đúng là chip 0, chạy `box1-status --gpiochip /dev/gpiochip0` với quyền đọc chip. Hai chân được đọc cùng lượt mỗi 20 ms. Sáu lần liên tiếp giống nhau cho kết quả ổn định trong ít nhất 100 ms. Sau khoảng 1 giây không ổn định, kết quả là `unstable`. Mã `00/01/10/11` tương ứng `auto/wifi/4g/error`. Lệnh chỉ báo yêu cầu của công tắc, không đổi route.
+Sau khi kiểm tra công tắc, dùng `gpiodetect` và `gpioinfo` để xác định chip chứa hai nhóm box1-mode-a và box1-mode-b trong Device Tree. Nếu đúng là chip 0, chạy `box1-status --gpiochip /dev/gpiochip0` với quyền đọc chip. Hai chân được đọc cùng lượt mỗi 20 ms. Sáu lần liên tiếp giống nhau cho kết quả ổn định trong ít nhất 100 ms. Sau khoảng 1 giây không ổn định, kết quả là `unstable`. Mã `00/01/10/11` tương ứng `auto/wifi/4g/error`. Lệnh chỉ báo yêu cầu của công tắc, không đổi route.
 
 ## M2 — một Box STM32 rồi bốn Box
 

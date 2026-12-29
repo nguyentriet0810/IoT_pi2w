@@ -4,7 +4,7 @@
 
 | Nguồn | Đích trên Pi | Ý nghĩa |
 |---|---|---|
-| [hardware.json](../../../configs/hardware/hardware.json) | `/etc/box1/hardware.json` | Chân BCM, bus, thiết bị, địa chỉ và cờ xác nhận |
+| [hardware.json](../../../configs/hardware/hardware.json) | `/etc/box1/hardware.json` | Bảng mã công tắc, bus, thiết bị, địa chỉ và cờ xác nhận |
 | [boxes.json](../../../configs/hardware/boxes.json) | `/etc/box1/boxes.json` | Ánh xạ `box2` đến `box5` theo serial USB |
 | [99-box1-usb.rules](files/99-box1-usb.rules) | `/etc/udev/rules.d/99-box1-usb.rules` | Alias CDC, nhóm và quyền của I²C, SPI, GPIO |
 

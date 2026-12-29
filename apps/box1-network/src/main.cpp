@@ -69,7 +69,8 @@ static Json check_path(const Context &ctx) {
         try {
             result["network_selector"] = selector(local);
             mode = result["network_selector"]["requested"];
-        } catch (...) {
+        } catch (const std::exception &error) {
+            result["selector_error"] = error.what();
             mode = "unavailable";
         }
     }

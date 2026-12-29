@@ -5,7 +5,8 @@
 | Tệp | Phạm vi |
 |---|---|
 | [runtime.cpp](../../../libs/libbox1/src/runtime.cpp) | CLI, epoll, signal, timer, khóa thư mục runtime, watchdog và IPC |
-| [hardware.cpp](../../../libs/libbox1/src/hardware.cpp) | sysfs, UID, đĩa MMC qua SPI, trạng thái mạng, chống dội GPIO |
+| [hardware.cpp](../../../libs/libbox1/src/hardware.cpp) | sysfs, UID, đĩa MMC qua SPI, trạng thái mạng |
+| [gpio.cpp](../../../libs/libbox1/src/gpio.cpp) | Device Tree, GPIO v2 và chống dội |
 | [device.cpp](../../../libs/libbox1/src/device.cpp) | UART, CDC, I²C, ID sự kiện, yêu cầu nhận diện |
 
 ## Giao ước runtime

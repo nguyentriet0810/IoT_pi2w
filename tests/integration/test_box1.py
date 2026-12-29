@@ -16,31 +16,16 @@ UIDS = [f"{i:024X}" for i in range(10, 14)]
 
 
 class HardwareTests(unittest.TestCase):
-    def test_pins_match_design(self):
+    def test_unique_design_pins_and_no_json_pin_numbers(self):
         design = (ROOT / "docs/architecture/design.md").read_text()
         pins = {}
         for name, bcm, pin in re.findall(r"^\| `(\w+)` \| (\d+) \| (\d+) \|", design, re.M):
             pins[name] = (int(bcm), int(pin))
-        mapping = {
-            "i2c": {"sda": "I2C1_SDA", "scl": "I2C1_SCL"},
-            "modem": {"tx": "MODEM_UART_TX", "rx": "MODEM_UART_RX",
-                      "pwrkey_driver": "MODEM_PWRKEY_DRV"},
-            "network_selector": {"a": "NET_MODE_A", "b": "NET_MODE_B"},
-            "rfid": {"cs": "RFID_CS_N", "miso": "RFID_MISO", "mosi": "RFID_MOSI",
-                     "sclk": "RFID_SCLK", "reset": "RFID_RST_N"},
-            "external_sd": {"cs": "SD_EXT_CS_N", "miso": "SD_EXT_MISO",
-                            "mosi": "SD_EXT_MOSI", "sclk": "SD_EXT_SCLK"},
-            "optional_inputs": {"pcf8574_int": "PCF8574_INT_N", "rfid_irq": "RFID_IRQ",
-                                "sd_card_detect": "SD_EXT_CD_N"},
-        }
-        actual = {}
-        for section, fields in mapping.items():
-            for field, name in fields.items():
-                line = HW[section][field]
-                actual[name] = (line["bcm"], line["header_pin"])
-        self.assertEqual(actual, pins)
-        self.assertEqual(len({line[0] for line in actual.values()}), 19)
-        self.assertEqual(len({line[1] for line in actual.values()}), 19)
+        self.assertEqual(len(pins), 19)
+        self.assertEqual(len({pin[0] for pin in pins.values()}), len(pins))
+        self.assertEqual(len({pin[1] for pin in pins.values()}), len(pins))
+        for field in ("bcm", "header_pin"):
+            self.assertNotIn(f'"{field}"', json.dumps(HW))
 
 
 class InventoryTests(unittest.TestCase):

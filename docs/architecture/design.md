@@ -46,7 +46,7 @@ Pi chỉ có một cổng USB dữ liệu. Hub nối vào cổng micro-USB OTG �
 
 ## 3. Quy ước tên IO
 
-- Cột `BCM` là số GPIO dùng trong cấu hình và phần mềm.
+- Cột `BCM` là số GPIO cho dây mặc định. Xem [cách đổi chân bằng overlay](../hardware/gpio.md).
 - Cột `Pin vật lý` là số chân trên header 40 chân của Pi, không phải số GPIO.
 - `IN`/`OUT` được tính theo phía Pi. I²C SDA là hai chiều/open-drain.
 - Hậu tố `_N` chỉ tín hiệu tích cực thấp tại điểm được mô tả.
@@ -116,7 +116,7 @@ GPIO Pi dùng logic 3,3 V, không chịu trực tiếp 5 V. Không mặc định
 
 ### 5.1. Mã chọn chế độ
 
-Quy ước đọc theo thứ tự `A B`: A = GPIO5, B = GPIO6.
+Quy ước đọc theo thứ tự `A B`: mặc định A = GPIO5, B = GPIO6.
 
 | A | B | Mode | Hành vi đường truyền server |
 |---:|---:|---|---|
